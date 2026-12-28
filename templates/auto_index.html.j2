@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+################
+Changed by: Crush:gpt-6.1-sol:default
+HUMAN VERIFICATION: lgtm
+################
+-->
+<!--
+This template is used twice!
+First run with copier, processes blocks other than in main.
+Second run, this acts like a regular jinja template processed by python.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Marimo notebooks as offline PWA." />
+<meta name="apple-mobile-web-app-title" content="mopwa" />
+<link rel="stylesheet" href="././public/css/simple.css" />
+<link rel="stylesheet" href="././public/css/custom.css" />
+<link rel="icon" href="./favicon.ico" />
+<link
+  rel="icon"
+  href="././public/icons/favicon.svg"
+  type="image/svg+xml"
+/>
+<link
+  rel="apple-touch-icon"
+  href="././public/icons/apple-touch-icon.png"
+/>
+<link rel="manifest" href="./site.webmanifest" />
+
+  <title>Marimo PWA</title>
+</head>
+<body>
+  <header>
+    <h1>Marimo PWA</h1>
+    <p>Marimo notebooks as offline PWA.</p>
+  </header>
+  <main>
+    {% for name, paths in sections.items() %}
+    {% if paths %}
+    <section>
+      <h2>{{ name }}</h2>
+      <ul class="cards" role="list">
+        {% for page in paths %}
+        <li>
+          <article>
+            <h3>{{ page.title }}</h3>
+            {% if page.description %}
+            <p>{{ page.description }}</p>
+            {% endif %}
+            <a class="button" href="{{ page.path }}">Open {{ page.title }}</a>
+          </article>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% endfor %}
+  </main>
+</body>
+</html>
