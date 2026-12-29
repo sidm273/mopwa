@@ -3,17 +3,6 @@
 # Changed by: ChatGPT
 # HUMAN VERIFICATION: lgtm
 ################
-"""
-Prompt used: using marimo pair and referring https://github.com/cbracco/html5-test-page
-and marimo skills as needed create a single marimo notebook which creates all
-these patterns in html but using marimo. if no pattern exists in
-marimo natively, mention that it is skipped.
-
-References
--------
-https://github.com/cbracco/html5-test-page
-Media example URLs: marimo 0.26.1 mo.audio and mo.video docstrings.
-"""
 # /// script
 # requires-python = ">=3.12"
 # dependencies = [
@@ -46,12 +35,27 @@ def _():
 @app.cell
 def _(mo):
     mo.md("""
-    # HTML5 Test Page — marimo + wigglystuff
+    # marimo + wigglystuff UI testpage.
 
     This notebook recreates the patterns from the
     [HTML5 Test Page](http://github.com/cbracco/html5-test-page)
     with native marimo 0.26.1 components, Markdown, and selected
-    wigglystuff 0.6.3 widgets.
+    wigglystuff widgets.
+
+    **This is clanker generated code.**
+
+    Prompt used: using marimo pair and referring https://github.com/cbracco/html5-test-page
+    and marimo skills as needed create a single marimo notebook which creates all
+    these patterns in html but using marimo. if no pattern exists in
+    marimo natively, mention that it is skipped.
+
+    - Created by: Crush:kimi-k3.1-pro:high
+    - Changed by: ChatGPT
+    - HUMAN VERIFICATION: lgtm
+
+    ## References
+    - <https://github.com/cbracco/html5-test-page>
+    - Media example URLs: marimo 0.26.1 mo.audio and mo.video docstrings.
 
     **Skipped** identifies a pattern without a native marimo or suitable
     wigglystuff equivalent. Raw HTML is not used as a fallback for skipped
