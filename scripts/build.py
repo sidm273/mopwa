@@ -18,6 +18,20 @@ app = App()
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _gen_sw() -> None:
+
+    subprocess.run(
+        [
+            "uv",
+            "run",
+            str(ROOT / "scripts/marimo_export.py"),
+            "gen-sw",
+        ],
+        cwd=ROOT,
+        check=True,
+    )
+
+
 def _export_marimo(artifacts_dir: Path) -> None:
     subprocess.run(
         [
@@ -65,6 +79,9 @@ def main(*, artifacts_dir: Path = Path()) -> None:
     print("Generating index.")
     _gen_auto_index(artifacts_dir=artifacts_dir)
     print("Index generated.")
+    print("Generating sw.js.")
+    _gen_sw()
+    print("sw.js generated.")
 
 
 if __name__ == "__main__":

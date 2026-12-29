@@ -5,7 +5,7 @@
 ################
 # /// script
 # requires-python = ">=3.14"
-# dependencies = ["cyclopts==5.3.2", "pydantic==2.14.2", "rich>=15.0.0", "marimo==0.26.0"]
+# dependencies = ["cyclopts==5.3.2", "pydantic==2.14.2", "rich>=15.0.0", "jinja2",]
 # ///
 """
 Export apps in run mode and notebooks in edit mode.
@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Literal
 
 from cyclopts import App
+from jinja2 import Environment, FileSystemLoader
 from pydantic import FilePath, validate_call
 from rich import print
 
@@ -25,13 +26,15 @@ app = App()
 qa = App(name="qa")
 app.command(qa)
 
+MARIMO_VERSION = "0.26.1"
+
 
 @validate_call
 def export_html_wasm(
     notebook_path: FilePath,
     output_path: Path,
     mode: Literal["run", "edit"],
-    marimo_version: str = "0.26.1",
+    marimo_version: str = MARIMO_VERSION,
 ) -> None:
     """Export one notebook, propagating export errors to the caller."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -75,6 +78,24 @@ def export(
                     / notebook_path.with_suffix(".html"),
                     mode=mode,
                 )
+
+
+@app.command()
+def gen_sw(
+    app_name: str = "mopwa",  # FIXME
+    version: str = MARIMO_VERSION,  # HACK currently using marimo version
+    template_path: Path = Path("templates/sw.js.j2"),
+    output_dir: Path = Path(),
+):
+    env = Environment(loader=FileSystemLoader(template_path.parent))
+
+    (output_dir / "sw.js").write_text(
+        env.get_template(template_path.name).render(
+            version=version,
+            app_name=app_name,
+        ),
+        encoding="utf-8",
+    )
 
 
 @qa.command
