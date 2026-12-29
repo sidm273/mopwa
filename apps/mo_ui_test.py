@@ -1,5 +1,6 @@
 ################
 # Created by: Crush:kimi-k3.1-pro:high
+# Changed by: ChatGPT
 # HUMAN VERIFICATION: lgtm
 ################
 """
@@ -27,7 +28,12 @@ Media example URLs: marimo 0.26.1 mo.audio and mo.video docstrings.
 import marimo
 
 __generated_with = "0.26.1"
-app = marimo.App(width="medium")
+app = marimo.App(
+    width="medium",
+    app_title="Marimo UI Elements Test",
+    css_file="../public/css/marimo.css",
+    # html_head_file="head.html",
+)
 
 
 @app.cell
@@ -417,7 +423,7 @@ def _(mo):
         [
             mo.md("## Canvas"),
             mo.md("Interactive canvas supplied by wigglystuff `Paint`."),
-            mo.ui.anywidget(Paint(width=400, height=300)),
+            mo.ui.anywidget(Paint(width=280, height=210)),
             mo.md("## Meter"),
             mo.callout(
                 "Skipped: the semantic `meter` element has no native marimo "

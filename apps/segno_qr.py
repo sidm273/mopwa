@@ -19,6 +19,8 @@ __generated_with = "0.26.1"
 app = marimo.App(
     width="medium",
     app_title="Segno QR Generator",
+    css_file="../public/css/marimo.css",
+    # html_head_file="head.html",
 )
 
 
