@@ -20,6 +20,7 @@ const CDN_HOSTS = new Set([
   'data.jsdelivr.com',
   'files.pythonhosted.org',
   'pypi.org',
+  'wasm.marimo.app',
 ]);
 
 const { registerRoute } = workbox.routing;
